@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
-import { homeHref } from "@/lib/paths";
+import { pageHref } from "@/lib/paths";
 import styles from "./Audience.module.css";
 
 export function Agents({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section id="agents" className={styles.section}>
+    <section className={styles.section}>
       <div className={styles.photo}>
         <Image
           src="/images/agents-meeting.jpg"
@@ -30,7 +30,7 @@ export function Agents({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           ))}
         </ul>
         <Link
-          href={homeHref(locale, "partnerships")}
+          href={pageHref(locale, "agents", "partnerships")}
           className={`btn btn--secondary btn--block ${styles.cta}`}
         >
           {dict.agents.cta}

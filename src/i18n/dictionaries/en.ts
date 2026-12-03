@@ -448,7 +448,23 @@ const en = {
     required: "Required",
     optional: "Optional",
   },
-} as const;
+};
 
-export type Dictionary = typeof en;
+type DeepStringify<T> = {
+  [K in keyof T]: T[K] extends string
+    ? string
+    : T[K] extends number
+      ? number
+      : T[K] extends boolean
+        ? boolean
+        : T[K] extends readonly (infer U)[]
+          ? DeepStringify<U>[]
+          : T[K] extends (infer U)[]
+            ? DeepStringify<U>[]
+            : T[K] extends object
+              ? DeepStringify<T[K]>
+              : T[K];
+};
+
+export type Dictionary = DeepStringify<typeof en>;
 export default en;

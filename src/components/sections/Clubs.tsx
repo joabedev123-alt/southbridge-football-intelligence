@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
-import { homeHref } from "@/lib/paths";
+import { pageHref } from "@/lib/paths";
 import styles from "./Audience.module.css";
 
 export function Clubs({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section id="clubs" className={styles.section}>
+    <section className={styles.section}>
       <div className={styles.photo}>
         <Image
           src="/images/clubs-training.jpg"
@@ -29,7 +29,10 @@ export function Clubs({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </li>
           ))}
         </ul>
-        <Link href={homeHref(locale, "recruitment")} className={`btn btn--primary btn--block ${styles.cta}`}>
+        <Link
+          href={pageHref(locale, "clubs", "recruitment")}
+          className={`btn btn--primary btn--block ${styles.cta}`}
+        >
           {dict.clubs.cta}
           <i className="bi bi-chevron-right" aria-hidden="true" />
         </Link>

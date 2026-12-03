@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
 import { siteConfig } from "@/config/site";
-import { homeHref, legalHref, switchLocaleHref } from "@/lib/paths";
+import { legalHref, navPages, pageHref } from "@/lib/paths";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import styles from "./Footer.module.css";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -28,28 +29,32 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </div>
           </div>
           <p>{dict.footer.tagline}</p>
-          {siteConfig.provisionalName ? <p className={styles.note}>{dict.footer.provisional}</p> : null}
+          {siteConfig.provisionalName ? (
+            <p className={styles.note}>{dict.footer.provisional}</p>
+          ) : null}
         </div>
 
         <div>
           <h2>{dict.footer.nav}</h2>
           <nav className={styles.links}>
-            <Link href={homeHref(locale, "about")}>{dict.nav.about}</Link>
-            <Link href={homeHref(locale, "markets")}>{dict.nav.markets}</Link>
-            <Link href={homeHref(locale, "clubs")}>{dict.nav.clubs}</Link>
-            <Link href={homeHref(locale, "agents")}>{dict.nav.agents}</Link>
-            <Link href={homeHref(locale, "insights")}>{dict.nav.insights}</Link>
-            <Link href={homeHref(locale, "contact")}>{dict.nav.contact}</Link>
+            {navPages.map((key) => (
+              <Link key={key} href={pageHref(locale, key)}>
+                {dict.nav[key]}
+              </Link>
+            ))}
           </nav>
         </div>
 
         <div>
           <h2>{dict.footer.languages}</h2>
-          <nav className={styles.links}>
-            <Link href={switchLocaleHref(locale, "es")}>ES</Link>
-            <Link href={switchLocaleHref(locale, "en")}>EN</Link>
-            <Link href={switchLocaleHref(locale, "pt")}>PT</Link>
-          </nav>
+          <LanguageSwitcher
+            locale={locale}
+            ariaLabel={dict.nav.language}
+            className={styles.langSwitch}
+            linkClassName={styles.langLink}
+            flagClassName={styles.flag}
+            currentClassName={styles.langCurrent}
+          />
           <h2 className={styles.spaced}>{dict.footer.legal}</h2>
           <nav className={styles.links}>
             {legal.map((item) => (
@@ -64,6 +69,14 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <span>
           © {year} {siteConfig.brandName}. {dict.footer.rights}
         </span>
+        <a
+          href="https://camaly.com.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.credit}
+        >
+          Produzida com <span aria-hidden="true">💚</span> por <strong>CAMALY</strong>
+        </a>
       </div>
     </footer>
   );

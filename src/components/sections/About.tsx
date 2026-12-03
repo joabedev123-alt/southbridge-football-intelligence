@@ -3,7 +3,7 @@ import styles from "./About.module.css";
 
 export function About({ dict }: { dict: Dictionary }) {
   return (
-    <section id="about" className={`section ${styles.about}`}>
+    <section className={`section ${styles.about}`}>
       <div className="container">
         <p className="eyebrow">{dict.about.eyebrow}</p>
         <h2 className="section-title">{dict.about.title}</h2>

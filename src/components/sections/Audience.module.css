@@ -6,7 +6,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  min-height: 220px;
+  min-height: 200px;
   max-height: 460px;
 }
 
@@ -15,12 +15,13 @@
 }
 
 .panel {
-  padding: 2.25rem 0 3rem;
+  padding: 1.75rem 0 2.5rem;
 }
 
 .cta {
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
   max-width: 34rem;
+  width: 100%;
 }
 
 .services {

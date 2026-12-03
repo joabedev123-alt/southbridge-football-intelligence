@@ -9,9 +9,9 @@
 
 .inner {
   min-height: var(--header-h);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
 }
 
@@ -36,7 +36,7 @@
 .brandName {
   color: var(--color-gold);
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: clamp(0.78rem, 3.2vw, 0.95rem);
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -44,90 +44,149 @@
 .brandSub {
   color: var(--color-white);
   font-family: var(--font-display);
-  font-size: 0.62rem;
+  font-size: clamp(0.52rem, 2.2vw, 0.62rem);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
+@media (max-width: 379px) {
+  .langLink span:last-child {
+    font-size: 0.68rem;
+  }
 
-.langs {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.langs a {
-  color: var(--color-gray-soft);
-  padding: 0.2rem;
-}
-
-.langs a[aria-current="true"] {
-  color: var(--color-white);
-}
-
-.sep {
-  color: rgba(133, 147, 165, 0.55);
-}
-
-.menuBtn {
-  background: transparent;
-  border: 0;
-  color: var(--color-white);
-  font-size: 1.45rem;
-  padding: 0.25rem;
-  cursor: pointer;
+  .actions {
+    gap: 0.4rem;
+  }
 }
 
 .desktopNav {
   display: none;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.langs {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.langItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.langLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-gray-soft);
+  padding: 0.25rem 0.2rem;
+  border-radius: 4px;
+}
+
+.langLink:hover {
+  color: var(--color-white);
+}
+
+.langs .langLink[aria-current="true"],
+.mobileLangs .langLink[aria-current="true"] {
+  color: var(--color-white);
+}
+
+.flag {
+  width: 18px;
+  height: 12px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(245, 245, 245, 0.18);
+  flex-shrink: 0;
+}
+
+.sep {
+  color: rgba(133, 147, 165, 0.45);
+}
+
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: 1px solid rgba(133, 147, 165, 0.28);
+  border-radius: 8px;
+  color: var(--color-white);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
 .panel {
   display: none;
   border-top: 1px solid rgba(133, 147, 165, 0.18);
   background: var(--color-deep);
-  padding: 1rem 0 1.25rem;
 }
 
 .panelOpen {
   display: block;
 }
 
-.panel nav {
-  display: grid;
-  gap: 0.35rem;
+.panelInner {
+  padding: 1rem 0 1.35rem;
 }
 
-.panel a {
-  padding: 0.75rem 0;
-  color: var(--color-white);
+.mobileNav {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.mobileNav a {
+  padding: 0.85rem 0;
+  color: var(--color-gray-soft);
   font-family: var(--font-display);
   font-weight: 600;
   border-bottom: 1px solid rgba(133, 147, 165, 0.12);
 }
 
+.mobileNav a:hover,
+.navActive {
+  color: var(--color-white) !important;
+}
+
+.mobileNav .navActive {
+  color: var(--color-gold) !important;
+}
+
 .mobileLangs {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(133, 147, 165, 0.18);
   font-family: var(--font-display);
   font-size: 0.85rem;
 }
 
-.mobileLangs a[aria-current="true"] {
+.mobileLangs .langLink[aria-current="true"] {
   color: var(--color-gold);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
+  .inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
   .menuBtn {
     display: none;
   }
@@ -135,18 +194,38 @@
   .desktopNav {
     display: flex;
     align-items: center;
-    gap: 1.1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.15rem 1rem;
   }
 
   .desktopNav a {
+    position: relative;
     color: var(--color-gray-soft);
     font-family: var(--font-display);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
+    padding: 0.35rem 0;
+    white-space: nowrap;
   }
 
   .desktopNav a:hover {
     color: var(--color-white);
+  }
+
+  .desktopNav .navActive {
+    color: var(--color-white);
+  }
+
+  .desktopNav .navActive::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.15rem;
+    height: 2px;
+    background: var(--color-gold);
+    border-radius: 2px;
   }
 
   .panel {

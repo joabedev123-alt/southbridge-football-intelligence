@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Southbridge Football Intelligence
 
-## Getting Started
+Landing institucional B2B (projeto de Elvis Martins) com Next.js App Router, TypeScript, CSS com tokens de design e formulários privados para clubes e agentes.
 
-First, run the development server:
+Nome da marca, domínio e contatos são **provisórios** e ficam centralizados em `src/config/site.ts` + variáveis de ambiente.
+
+## Idiomas
+
+| Rota | Idioma |
+| --- | --- |
+| `/` | Espanhol (padrão, mercado mexicano) |
+| `/en` | Inglês |
+| `/pt` | Português (Brasil) |
+
+O seletor com bandeiras **ES | EN | PT** preserva a página atual ao trocar de idioma.
+
+## Páginas institucionais
+
+| Página | ES | EN | PT |
+| --- | --- | --- | --- |
+| Home | `/` | `/en` | `/pt` |
+| About | `/about` | `/en/about` | `/pt/about` |
+| Markets | `/markets` | `/en/markets` | `/pt/markets` |
+| For Clubs | `/clubs` | `/en/clubs` | `/pt/clubs` |
+| For Agents | `/agents` | `/en/agents` | `/pt/agents` |
+| Insights | `/insights` | `/en/insights` | `/pt/insights` |
+| Contact | `/contact` | `/en/contact` | `/pt/contact` |
+| Legal | `/legal/...` | `/en/legal/...` | `/pt/legal/...` |
+
+## Executar localmente
 
 ```bash
+cd southbridge-web
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Scripts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — desenvolvimento
+- `npm run build` — build de produção
+- `npm run start` — servir build
+- `npm run lint` — ESLint
 
-## Learn More
+## Publicar
 
-To learn more about Next.js, take a look at the following resources:
+1. Configure o domínio real em `NEXT_PUBLIC_SITE_URL` (canonical + hreflang).
+2. Preencha contatos, Calendly e redes em `.env`.
+3. Defina `FORM_DEMO_MODE=false` e `HUBSPOT_ACCESS_TOKEN` para CRM real.
+4. Faça o deploy (Vercel, Node host ou equivalente) com HTTPS.
+5. Só publique textos legais após revisão jurídica.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Configuração da marca e contatos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Arquivo principal: `src/config/site.ts`.
 
-## Deploy on Vercel
+Variáveis documentadas em `.env.example`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_SCOUTING_EMAIL`
+- `NEXT_PUBLIC_WHATSAPP` / `NEXT_PUBLIC_WHATSAPP_DISPLAY`
+- `NEXT_PUBLIC_CALENDLY_URL`
+- `NEXT_PUBLIC_LINKEDIN_URL` / `NEXT_PUBLIC_X_URL`
+- `NEXT_PUBLIC_GA_ID`
+- `HUBSPOT_ACCESS_TOKEN`, pipelines/stages
+- `INTERNAL_NOTIFY_WEBHOOK`
+- `FORM_DEMO_MODE`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Links externos só são ativados quando o destino real estiver informado.
+
+## Traduções
+
+Edite:
+
+- `src/i18n/dictionaries/es.ts`
+- `src/i18n/dictionaries/en.ts`
+- `src/i18n/dictionaries/pt.ts`
+
+## Imagens
+
+Troque os arquivos em `public/images/` mantendo os nomes, ou atualize os caminhos nos componentes. Lista de substituições: `docs/ASSETS.md`.
+
+## Insights
+
+A grade editorial está em `src/components/sections/Insights.tsx` + dicionários. Enquanto não houver artigo aprovado (fonte + data), os cards permanecem sem links vazios e com rótulo de status.
+
+## Formulários e HubSpot
+
+- Clube: `POST /api/club-request`
+- Agente: `POST /api/agent-request`
+
+Fluxo: validação browser + servidor → honeypot antispam → registro HubSpot (contato + deal com `southbridge_request_type`) → notificação interna opcional → confirmação de recebimento na UI.
+
+Sem token HubSpot, o ambiente de demonstração aceita o envio e identifica claramente que a confirmação real depende da integração.
+
+Payloads de analytics **não** incluem dados pessoais.
+
+## Páginas legais
+
+Rascunhos em `/legal/*` (e equivalentes `/en/legal/*`, `/pt/legal/*`):
+
+- privacy, terms, compliance, confidentiality, data-protection, estimates
+
+## Materiais de trabalho
+
+Os prints e o briefing PDF estão em `../referencias/` (pasta do workspace).
+
+## Portal privado (fase futura)
+
+Ver `docs/ASSETS.md`. A entrega atual termina no site público e nos fluxos privados de recebimento.

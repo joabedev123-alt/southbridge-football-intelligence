@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
-import { homeHref } from "@/lib/paths";
+import { pageHref } from "@/lib/paths";
 import styles from "./Hero.module.css";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -32,18 +32,24 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <p className={styles.body}>{dict.hero.body}</p>
 
         <div className={styles.ctas}>
-          <Link href={homeHref(locale, "recruitment")} className="btn btn--primary btn--block">
+          <Link
+            href={pageHref(locale, "clubs", "recruitment")}
+            className="btn btn--primary btn--block"
+          >
             {dict.hero.ctaPrimary}
             <i className="bi bi-chevron-right" aria-hidden="true" />
           </Link>
-          <Link href={homeHref(locale, "partnerships")} className="btn btn--secondary btn--block">
+          <Link
+            href={pageHref(locale, "agents", "partnerships")}
+            className="btn btn--secondary btn--block"
+          >
             {dict.hero.ctaSecondary}
           </Link>
         </div>
 
         <div className={styles.markets}>
           {flags.map((item) => (
-            <div key={item.code} className={styles.market}>
+            <Link key={item.code} href={pageHref(locale, "markets")} className={styles.market}>
               <span className={styles.flag} aria-hidden="true">
                 {item.code === "BR" && "🇧🇷"}
                 {item.code === "AR" && "🇦🇷"}
@@ -51,7 +57,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 {item.code === "US" && "🇺🇸"}
               </span>
               <span>{item.label}</span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

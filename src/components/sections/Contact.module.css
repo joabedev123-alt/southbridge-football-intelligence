@@ -1,0 +1,44 @@
+.wrap {
+  background: var(--color-deep);
+}
+
+.grid {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(201, 171, 112, 0.35);
+  background: rgba(17, 24, 39, 0.7);
+}
+
+.card i {
+  color: var(--color-gold);
+  font-size: 1.25rem;
+}
+
+.card strong {
+  font-family: var(--font-display);
+}
+
+.card span {
+  color: var(--color-gray);
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.card[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -11,7 +11,7 @@ const images: Record<string, string> = {
 
 export function Markets({ dict }: { dict: Dictionary }) {
   return (
-    <section id="markets" className={`section ${styles.markets}`}>
+    <section className={`section ${styles.markets}`}>
       <div className="container">
         <p className="eyebrow">{dict.markets.eyebrow}</p>
         <h2 className="section-title">{dict.markets.title}</h2>

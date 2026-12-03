@@ -11,15 +11,17 @@
   --color-surface-muted: #f3f5f8;
   --color-success: #1f7a4d;
   --color-error: #b42318;
-  --font-display: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: var(--font-display-loaded), "Plus Jakarta Sans", sans-serif;
+  --font-body: var(--font-body-loaded), "Source Sans 3", sans-serif;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.28);
-  --header-h: 72px;
+  --header-h: 64px;
   --container: 1120px;
-  --space-section: clamp(3.5rem, 7vw, 6rem);
+  --space-section: clamp(2.75rem, 6vw, 6rem);
+  --page-gutter: clamp(1rem, 4vw, 1.25rem);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 *,
@@ -52,9 +54,21 @@ body {
   background: var(--color-deep);
   color: var(--color-white);
   font-family: var(--font-body);
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+  padding-bottom: var(--safe-bottom);
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 1.05rem;
+  }
+
+  :root {
+    --header-h: 72px;
+  }
 }
 
 img {
@@ -80,12 +94,25 @@ textarea {
 }
 
 .container {
-  width: min(100% - 2rem, var(--container));
+  width: min(100% - (var(--page-gutter) * 2), var(--container));
   margin-inline: auto;
 }
 
 .section {
   padding-block: var(--space-section);
+}
+
+@media (max-width: 389px) {
+  .section-title {
+    font-size: clamp(1.55rem, 8vw, 1.85rem);
+  }
+
+  .btn {
+    min-height: 3rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
 }
 
 .eyebrow {
@@ -246,12 +273,13 @@ textarea {
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 2.85rem;
-  padding: 0.7rem 0.85rem;
+  min-height: 3rem;
+  padding: 0.75rem 0.85rem;
   border: 1px solid var(--color-gray-border);
   border-radius: var(--radius-sm);
   background: #fff;
   color: #1a2332;
+  font-size: 16px; /* evita zoom automático no iOS */
 }
 
 .field textarea {
