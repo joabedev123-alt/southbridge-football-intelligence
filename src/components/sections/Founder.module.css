@@ -14,9 +14,9 @@
 
 .photo {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   width: 100%;
-  max-width: 220px;
+  max-width: 240px;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #e8edf4;
@@ -24,6 +24,7 @@
 
 .img {
   object-fit: cover;
+  object-position: center top;
 }
 
 .name {
@@ -53,7 +54,7 @@
 
 @media (min-width: 768px) {
   .card {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 240px 1fr;
     padding: 1.75rem;
     align-items: start;
   }

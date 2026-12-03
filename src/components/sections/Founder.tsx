@@ -13,7 +13,7 @@ export function Founder({ dict }: { dict: Dictionary }) {
               src="/images/founder.jpg"
               alt={dict.founder.title}
               fill
-              sizes="(max-width:768px) 80vw, 220px"
+              sizes="(max-width:768px) 80vw, 240px"
               className={styles.img}
             />
           </div>
