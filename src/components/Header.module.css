@@ -1,0 +1,155 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 20, 34, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(133, 147, 165, 0.18);
+}
+
+.inner {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.brand i {
+  color: var(--color-gold);
+  font-size: 1.35rem;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandName {
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.brandSub {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.langs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.langs a {
+  color: var(--color-gray-soft);
+  padding: 0.2rem;
+}
+
+.langs a[aria-current="true"] {
+  color: var(--color-white);
+}
+
+.sep {
+  color: rgba(133, 147, 165, 0.55);
+}
+
+.menuBtn {
+  background: transparent;
+  border: 0;
+  color: var(--color-white);
+  font-size: 1.45rem;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.panel {
+  display: none;
+  border-top: 1px solid rgba(133, 147, 165, 0.18);
+  background: var(--color-deep);
+  padding: 1rem 0 1.25rem;
+}
+
+.panelOpen {
+  display: block;
+}
+
+.panel nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.panel a {
+  padding: 0.75rem 0;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(133, 147, 165, 0.12);
+}
+
+.mobileLangs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+.mobileLangs a[aria-current="true"] {
+  color: var(--color-gold);
+}
+
+@media (min-width: 1024px) {
+  .menuBtn {
+    display: none;
+  }
+
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .desktopNav a {
+    color: var(--color-gray-soft);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .desktopNav a:hover {
+    color: var(--color-white);
+  }
+
+  .panel {
+    display: none !important;
+  }
+}

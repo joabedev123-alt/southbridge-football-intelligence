@@ -1,0 +1,15 @@
+.about {
+  background: var(--color-graphite);
+}
+
+.copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+}
+
+.copy p {
+  margin: 0;
+  color: var(--color-gray-soft);
+  font-size: 1.08rem;
+}
