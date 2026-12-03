@@ -1,7 +1,7 @@
 .footer {
   background: #070d16;
   border-top: 1px solid rgba(133, 147, 165, 0.18);
-  padding: 3rem 0 1.5rem;
+  padding: 2.5rem 0 calc(1.5rem + var(--safe-bottom));
 }
 
 .grid {
@@ -65,6 +65,9 @@
 }
 
 .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
   color: var(--color-gray-soft);
   font-size: 0.95rem;
 }

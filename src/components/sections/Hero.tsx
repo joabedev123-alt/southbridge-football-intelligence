@@ -26,7 +26,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           alt={dict.hero.title}
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width:768px) 100vw, (max-width:1200px) 100vw, 1400px"
           className={styles.img}
         />
       </div>

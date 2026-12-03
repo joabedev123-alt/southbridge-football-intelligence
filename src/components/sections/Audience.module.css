@@ -6,8 +6,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  min-height: 200px;
-  max-height: 460px;
+  min-height: 160px;
+  max-height: 38vh;
 }
 
 .img {
@@ -15,7 +15,7 @@
 }
 
 .panel {
-  padding: 1.75rem 0 2.5rem;
+  padding: 1.35rem 0 2rem;
 }
 
 .ctas {
@@ -89,6 +89,10 @@
   .photo {
     aspect-ratio: 21 / 9;
     max-height: 420px;
+  }
+
+  .panel {
+    padding: 1.75rem 0 2.5rem;
   }
 
   .grid {

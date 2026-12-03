@@ -1,13 +1,13 @@
 .bar {
   position: fixed;
   left: 50%;
-  bottom: calc(0.75rem + var(--safe-bottom));
+  bottom: calc(0.55rem + var(--safe-bottom));
   transform: translateX(-50%);
   z-index: 60;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100% - 1.25rem, 420px);
-  background: rgba(11, 20, 34, 0.94);
+  width: min(100% - 1rem, 420px);
+  background: rgba(11, 20, 34, 0.96);
   border: 1px solid rgba(201, 171, 112, 0.45);
   border-radius: 999px;
   backdrop-filter: blur(12px);
@@ -18,19 +18,27 @@
 .item {
   display: grid;
   justify-items: center;
-  gap: 0.15rem;
-  padding: 0.7rem 0.35rem;
+  align-content: center;
+  gap: 0.12rem;
+  min-height: 3.35rem;
+  padding: 0.55rem 0.25rem;
   color: var(--color-white);
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: clamp(0.58rem, 2.6vw, 0.68rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item:active {
+  background: rgba(201, 171, 112, 0.12);
 }
 
 .item i {
   color: var(--color-gold);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 }
 
 .item + .item {
@@ -41,6 +49,7 @@
   .bar {
     left: auto;
     right: 1.25rem;
+    bottom: calc(1.25rem + var(--safe-bottom));
     transform: none;
     width: auto;
     grid-template-columns: 1fr;
@@ -52,6 +61,7 @@
     justify-items: start;
     align-items: center;
     gap: 0.55rem;
+    min-height: var(--touch-min);
     padding: 0.85rem 1rem;
     font-size: 0.72rem;
     min-width: 148px;

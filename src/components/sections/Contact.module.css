@@ -11,10 +11,12 @@
 .card {
   display: grid;
   gap: 0.35rem;
-  padding: 1.15rem 1.2rem;
+  padding: 1.05rem 1.1rem;
+  min-height: 5.5rem;
   border-radius: var(--radius-md);
   border: 1px solid rgba(201, 171, 112, 0.35);
   background: rgba(17, 24, 39, 0.7);
+  touch-action: manipulation;
 }
 
 .card i {

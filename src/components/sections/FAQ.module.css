@@ -30,11 +30,13 @@
   background: transparent;
   border: 0;
   color: var(--color-white);
+  min-height: var(--touch-min);
   padding: 1rem 1.1rem;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 3.8vw, 1rem);
   font-weight: 600;
+  touch-action: manipulation;
 }
 
 .trigger i {

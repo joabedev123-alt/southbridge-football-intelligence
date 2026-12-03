@@ -10,16 +10,25 @@
 .card {
   display: grid;
   gap: 0.55rem;
-  padding: 1.35rem 1.25rem;
+  padding: 1.2rem 1.1rem;
   border: 1px solid rgba(133, 147, 165, 0.2);
   border-radius: var(--radius-md);
   background: rgba(11, 20, 34, 0.55);
   transition: border-color 0.2s ease, transform 0.2s ease;
+  min-height: 100%;
 }
 
-.card:hover {
-  border-color: rgba(201, 171, 112, 0.55);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: rgba(201, 171, 112, 0.55);
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 1.35rem 1.25rem;
+  }
 }
 
 .card i:first-child {
