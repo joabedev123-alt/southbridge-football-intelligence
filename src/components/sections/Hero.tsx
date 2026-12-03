@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
 import { pageHref } from "@/lib/paths";
+import { getScheduleHref, getWhatsAppHref } from "@/lib/contacts";
 import styles from "./Hero.module.css";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -13,12 +14,16 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { code: "US", label: dict.hero.markets.usa },
   ];
 
+  const scheduleHref = getScheduleHref() || pageHref(locale, "contact");
+  const whatsappHref =
+    getWhatsAppHref(dict.quickContact.prefillClub) || pageHref(locale, "contact");
+
   return (
     <section className={styles.hero} aria-label="Hero">
       <div className={styles.photo}>
         <Image
-          src="/images/hero-stadium.jpg"
-          alt=""
+          src="/images/hero-director.jpg"
+          alt={dict.hero.title}
           fill
           priority
           sizes="100vw"
@@ -32,18 +37,29 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <p className={styles.body}>{dict.hero.body}</p>
 
         <div className={styles.ctas}>
-          <Link
-            href={pageHref(locale, "clubs", "recruitment")}
+          <a
+            href={scheduleHref}
             className="btn btn--primary btn--block"
+            {...(scheduleHref.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
           >
             {dict.hero.ctaPrimary}
-            <i className="bi bi-chevron-right" aria-hidden="true" />
-          </Link>
-          <Link
-            href={pageHref(locale, "agents", "partnerships")}
+            <i className="bi bi-calendar-check" aria-hidden="true" />
+          </a>
+          <a
+            href={whatsappHref}
             className="btn btn--secondary btn--block"
+            {...(whatsappHref.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
           >
             {dict.hero.ctaSecondary}
+            <i className="bi bi-whatsapp" aria-hidden="true" />
+          </a>
+          <Link href={pageHref(locale, "clubs", "recruitment")} className={styles.tertiary}>
+            {dict.hero.ctaTertiary}
+            <i className="bi bi-chevron-right" aria-hidden="true" />
           </Link>
         </div>
 

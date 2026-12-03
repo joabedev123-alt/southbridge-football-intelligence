@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { loadLocalePage } from "@/lib/page";
 import { Clubs } from "@/components/sections/Clubs";
+import { MeetingBand } from "@/components/sections/MeetingBand";
 import { Intelligence } from "@/components/sections/Intelligence";
 import { ClubForm } from "@/components/forms/ClubForm";
 
@@ -26,6 +27,7 @@ export default async function ClubsPage({
   return (
     <>
       <Clubs locale={locale} dict={dict} />
+      <MeetingBand locale={locale} dict={dict} />
       <Intelligence dict={dict} />
       <ClubForm locale={locale} dict={dict} />
     </>

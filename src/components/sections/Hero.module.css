@@ -43,6 +43,23 @@
   max-width: 34rem;
 }
 
+.tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-gray-soft);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.35rem 0;
+}
+
+.tertiary:hover {
+  color: var(--color-gold);
+}
+
 .markets {
   margin-top: 1.75rem;
   padding-top: 1.2rem;

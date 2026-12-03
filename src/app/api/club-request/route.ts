@@ -27,8 +27,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "upstream" }, { status: 502 });
   }
 
-  return NextResponse.json({
-    ok: true,
-    demo: Boolean(result.demo),
-  });
+  return NextResponse.json({ ok: true });
 }

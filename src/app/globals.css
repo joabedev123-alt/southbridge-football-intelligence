@@ -58,7 +58,13 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-size-adjust: 100%;
-  padding-bottom: var(--safe-bottom);
+  padding-bottom: calc(4.75rem + var(--safe-bottom));
+}
+
+@media (min-width: 900px) {
+  body {
+    padding-bottom: var(--safe-bottom);
+  }
 }
 
 @media (min-width: 768px) {

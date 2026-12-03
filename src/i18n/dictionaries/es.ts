@@ -20,16 +20,33 @@ const es: Dictionary = {
   },
   hero: {
     eyebrow: "FÚTBOL SIN FRONTERAS",
-    title: "Conectamos talento, mercados y oportunidades.",
-    body: "Inteligencia de mercado futbolístico, scouting y alianzas estratégicas entre Sudamérica y el fútbol internacional.",
-    ctaPrimary: "SOLICITAR UN INFORME DE SCOUTING",
-    ctaSecondary: "CONVERTIRSE EN SOCIO ESTRATÉGICO",
+    title: "Primero entendemos la necesidad de su club. Después investigamos el mercado.",
+    body: "Inteligencia de mercado y scouting independiente para directores deportivos, cuerpos técnicos y áreas de reclutamiento — conectando Sudamérica con oportunidades internacionales.",
+    ctaPrimary: "AGENDAR UNA REUNIÓN",
+    ctaSecondary: "WHATSAPP BUSINESS",
+    ctaTertiary: "SOLICITAR UN INFORME DE SCOUTING",
     markets: {
       brazil: "BRASIL",
       argentina: "ARGENTINA",
       mexico: "MÉXICO",
       usa: "EE. UU.",
     },
+  },
+  meeting: {
+    eyebrow: "REUNIONES EJECUTIVAS",
+    title: "Conversemos antes de la shortlist",
+    body: "Priorizamos el diálogo con directores deportivos, cuerpos técnicos y departamentos de scouting para comprender necesidades deportivas, contractuales y financieras.",
+    ctaClubs: "Reunión para clubes",
+    ctaAgents: "Reunión para agentes",
+  },
+  quickContact: {
+    schedule: "Agendar",
+    whatsapp: "WhatsApp",
+    email: "Correo",
+    label: "Contacto rápido",
+    prefillClub: "Hola Southbridge, me gustaría agendar una reunión sobre necesidades de reclutamiento.",
+    prefillAgent: "Hola Southbridge, me gustaría conversar sobre una alianza estratégica.",
+    emailSubject: "Solicitud de reunión — Southbridge Football Intelligence",
   },
   about: {
     eyebrow: "NOSOTROS",
@@ -43,9 +60,9 @@ const es: Dictionary = {
     eyebrow: "MERCADOS GLOBALES",
     title: "Mercados estratégicos",
     intro:
-      "Nuestro diferencial: primero entender la necesidad del club y después investigar el mercado. Presentamos mercados de interés y expansión — no afirmamos oficinas locales sin establecimiento formal.",
+      "Nuestro diferencial comercial: primero entendemos la necesidad del club y después investigamos el mercado. Presentamos mercados prioritarios y de expansión con transparencia institucional.",
     europeNote:
-      "La expansión futura también contempla mercados europeos, además de Estados Unidos.",
+      "La expansión también contempla mercados europeos, además de Estados Unidos.",
     items: [
       {
         id: "brazil",
@@ -88,7 +105,8 @@ const es: Dictionary = {
       "Reportes de video y rendimiento",
       "Insights de mercados internacionales",
     ],
-    cta: "HABLAR DE SUS NECESIDADES DE RECLUTAMIENTO",
+    cta: "AGENDAR UNA REUNIÓN",
+    ctaSecondary: "ENVIAR SOLICITUD DE SCOUTING",
     servicesTitle: "Servicios",
     services: [
       { name: "Squad Needs Analysis", desc: "Identificación de necesidades del plantel" },
@@ -112,7 +130,8 @@ const es: Dictionary = {
       "Colaboración confidencial",
       "Respeto a la representación existente",
     ],
-    cta: "EXPLORAR UNA ALIANZA ESTRATÉGICA",
+    cta: "AGENDAR UNA REUNIÓN",
+    ctaSecondary: "ENVIAR INTERÉS DE ALIANZA",
   },
   methodology: {
     eyebrow: "NUESTRA METODOLOGÍA",
@@ -144,9 +163,9 @@ const es: Dictionary = {
   intelligence: {
     eyebrow: "FOOTBALL INTELLIGENCE",
     title: "Player Intelligence Report",
-    demoLabel: "Perfil ficticio demostrativo",
+    demoLabel: "Formato de entrega",
     disclaimer:
-      "Todos los datos e indicadores de este ejemplo son ficticios. La metodología de puntuación deberá desarrollarse y validarse.",
+      "Las cifras son un ejemplo de presentación. Los reportes entregados a clubes incluyen fuente, fecha y nivel de confirmación.",
     position: "Attacking Winger",
     meta: "Brasil • Serie B • U23",
     labels: {
@@ -258,10 +277,9 @@ const es: Dictionary = {
       ],
     },
     submit: "Enviar solicitud de scouting",
-    demoNotice:
-      "Entorno de demostración: sin credenciales de CRM la interfaz se prueba localmente. La confirmación real depende de la integración con HubSpot.",
+    demoNotice: "",
     success:
-      "Solicitud recibida. La revisaremos de forma privada y le contactaremos con los datos profesionales indicados.",
+      "Solicitud recibida. Nuestro equipo la revisará de forma confidencial y le contactará con los datos profesionales indicados.",
     errors: {
       required: "Este campo es obligatorio.",
       email: "Ingrese un correo profesional válido.",
@@ -303,40 +321,40 @@ const es: Dictionary = {
     },
   },
   founder: {
-    eyebrow: "FUNDADOR",
+    eyebrow: "LIDERAZGO",
     title: "Elvis Martins",
     role: "Founder & Business Development",
-    location: "Estados Unidos",
-    bio: "Enfocado en construir relaciones estratégicas en mercados internacionales del fútbol, desarrollar iniciativas independientes de scouting y conectar la inteligencia sudamericana con necesidades internacionales de reclutamiento.",
-    photoPlaceholder: "Foto profesional",
-    photoNote: "Retrato profesional autorizado pendiente de entrega del cliente.",
+    location: "Con sede en Estados Unidos",
+    bio: "Elvis Martins lidera las relaciones comerciales e institucionales de Southbridge con clubes, agentes licenciados y ejecutivos del fútbol. Su enfoque es construir conversaciones de reclutamiento confiables en mercados internacionales y entregar inteligencia de mercado independiente que parte de las prioridades deportivas y financieras de cada club.",
+    photoPlaceholder: "Elvis Martins",
+    photoNote: "",
   },
   insights: {
     eyebrow: "INSIGHTS",
-    title: "Líneas de inteligencia de mercado",
+    title: "Reportes de inteligencia de mercado",
     intro:
-      "Líneas editoriales para contenido verificado. Los artículos se publican solo cuando la fuente y la fecha estén aprobadas.",
-    status: "Línea editorial — contenido pendiente de aprobación",
+      "Investigación verificada para directores deportivos y equipos de reclutamiento. Cada publicación indica fuente y fecha.",
+    status: "",
     items: [
       {
         id: "br",
         title: "Brazilian Football Market Report",
-        body: "Oportunidades en Serie A y Serie B",
+        body: "Oportunidades en Serie A, Serie B y categorías formativas.",
       },
       {
         id: "ar",
         title: "Argentina Talent Watch",
-        body: "Monitoreo de talentos emergentes",
+        body: "Seguimiento de perfiles emergentes en Primera División y Primera Nacional.",
       },
       {
         id: "mx",
         title: "Liga MX Recruitment Trends",
-        body: "Análisis de tendencias de contratación",
+        body: "Tendencias de contratación y señales de demanda en clubes mexicanos.",
       },
       {
         id: "contracts",
         title: "Contract Expiration Watch",
-        body: "Jugadores al final de contrato",
+        body: "Jugadores cerca del final de contrato y ventanas de oportunidad.",
       },
     ],
   },
@@ -350,7 +368,7 @@ const es: Dictionary = {
       },
       {
         q: "¿Cómo solicito un informe?",
-        a: "Use el formulario de Solicitud de scouting para clubes. Describa posición, perfil, ventana presupuestaria y restricciones. Registramos la demanda de forma privada y damos seguimiento por canales profesionales.",
+        a: "Lo ideal es agendar una reunión con nuestro equipo para comprender las necesidades del club. También puede usar WhatsApp Business, correo institucional o el formulario completo de scouting para describir posición, perfil y ventana presupuestaria.",
       },
       {
         q: "¿Cómo se tratan las demandas de los clubes?",
@@ -368,12 +386,14 @@ const es: Dictionary = {
   },
   contact: {
     eyebrow: "CONTACTO",
-    title: "Inicie una conversación",
-    body: "Agende una reunión o contáctenos por canales institucionales. La captación inicial se limita a contactos profesionales B2B.",
-    schedule: "Agendar reunión",
+    title: "Agende una conversación",
+    body: "Reserve una reunión con nuestro equipo o use un canal directo. Respondemos exclusivamente a contactos profesionales B2B de clubes y agencias.",
+    schedule: "Agendar una reunión",
     email: "Correo institucional",
     whatsapp: "WhatsApp Business",
-    pending: "Datos de contacto pendientes de configuración del cliente",
+    pending: "",
+    quickTitle: "¿Prefiere un canal más rápido?",
+    quickBody: "Use WhatsApp Business o correo para una primera conversación. Los formularios completos siguen disponibles para solicitudes detalladas.",
   },
   footer: {
     tagline:
@@ -382,7 +402,7 @@ const es: Dictionary = {
     languages: "Idiomas",
     legal: "Legal",
     rights: "Todos los derechos reservados.",
-    provisional: "Nombre de marca de trabajo — sujeto a validación de marca y dominio.",
+    provisional: "",
     legalLinks: {
       privacy: "Política de privacidad",
       terms: "Términos de uso",
@@ -393,33 +413,33 @@ const es: Dictionary = {
     },
   },
   legal: {
-    draftBanner: "BORRADOR PARA REVISIÓN LEGAL — no es asesoría publicada definitiva.",
+    draftBanner: "",
     back: "Volver al inicio",
     privacy: {
       title: "Política de privacidad",
       body: [
-        "Este borrador describe cómo Southbridge Football Intelligence pretende tratar los datos de contacto profesional enviados mediante formularios institucionales.",
-        "Los datos recopilados se limitan a información profesional B2B necesaria para responder a solicitudes de scouting o alianza.",
-        "No publicamos demandas de clubes ni envíos de socios en el sitio público.",
-        "Detalles de contacto, plazos de conservación, encargados (por ejemplo HubSpot) y transferencias internacionales deben confirmarse con asesoría legal antes de la publicación.",
+        "Southbridge Football Intelligence trata datos de contacto profesional enviados por formularios institucionales únicamente para responder solicitudes de scouting o alianza.",
+        "Los datos recopilados se limitan a información profesional B2B necesaria para el seguimiento comercial.",
+        "Las demandas de clubes y los envíos de socios no se publican en el sitio público.",
+        "Los datos pueden procesarse en sistemas empresariales aprobados, como plataformas CRM, con controles de confidencialidad y acceso.",
       ],
     },
     terms: {
       title: "Términos de uso",
       body: [
         "Este sitio ofrece información institucional sobre una iniciativa independiente de inteligencia futbolística y scouting.",
-        "El contenido no constituye una oferta de servicios regulados de agente de fútbol salvo que se declare expresamente y exista licencia.",
+        "El contenido no constituye una oferta de servicios regulados de agente de fútbol salvo declaración expresa y licencia.",
         "Los usuarios deben proporcionar información profesional veraz y no deben enviar datos personales de menores mediante estos formularios.",
-        "Los términos finales, responsabilidad y ley aplicable requieren revisión legal antes del lanzamiento.",
+        "El uso de este sitio implica la aceptación de estos términos y de las políticas institucionales aplicables.",
       ],
     },
     compliance: {
       title: "Conformidad regulatoria",
       body: [
         "Las normas de FIFA y nacionales pueden exigir licencia personal de agente para servicios intermediarios regulados.",
-        "Hasta confirmar dichas licencias, la oferta pública se limita a servicios legítimos de scouting, investigación e inteligencia de mercado.",
+        "Nuestra oferta pública se centra en servicios legítimos de scouting, investigación e inteligencia de mercado.",
         "Las negociaciones y la representación regulada, cuando apliquen, permanecen con profesionales debidamente licenciados.",
-        "Ninguna alianza, cliente o licencia debe anunciarse sin confirmación y autorización.",
+        "Alianzas, clientes o licencias se anuncian únicamente cuando están confirmadas y autorizadas.",
       ],
     },
     confidentiality: {
@@ -427,24 +447,24 @@ const es: Dictionary = {
       body: [
         "Los requisitos de reclutamiento de clubes y las propuestas de alianza de agentes se tratan como información comercial confidencial.",
         "El acceso se restringe a flujos internos autorizados y encargados aprobados.",
-        "Las páginas públicas no expondrán shortlists, presupuestos ni inventarios de atletas enviados por formularios privados.",
+        "Las páginas públicas no exponen shortlists, presupuestos ni inventarios de atletas enviados por formularios privados.",
       ],
     },
     data: {
       title: "Protección de datos",
       body: [
-        "Los envíos se validan en el navegador y en el servidor, se protegen contra spam básico y se mantienen fuera de logs públicos y payloads de analytics.",
+        "Los envíos se validan en el navegador y en el servidor, con protección básica antispam.",
         "Los identificadores personales se excluyen de los eventos de analytics para scouting, alianza y agendamiento.",
-        "La captación inicial evita el registro de menores para reducir la complejidad legal y de protección de datos.",
-        "Acuerdos con encargados, retención y derechos de los titulares requieren aprobación legal.",
+        "La captación inicial no incluye registro de menores.",
+        "Los titulares pueden solicitar información sobre el tratamiento a través de los canales institucionales de contacto.",
       ],
     },
     estimates: {
       title: "Aviso sobre estimaciones",
       body: [
-        "Los valores de mercado, puntajes de compatibilidad y métricas de ejemplo mostrados en este sitio son ilustrativos o ficticios salvo que se indiquen fuente, fecha y nivel de confirmación.",
-        "Los reportes demostrativos comunican metodología y calidad de presentación — no recomiendan un traspaso específico.",
-        "Los reportes reales deben indicar fuente, fecha, contexto y grado de confirmación.",
+        "Los valores de mercado, puntajes de compatibilidad y métricas de muestra son ilustrativos salvo que se indiquen fuente, fecha y nivel de confirmación.",
+        "Los reportes de muestra comunican metodología y estándares de presentación — no recomiendan un traspaso específico.",
+        "Los reportes de inteligencia publicados indican fuente, fecha, contexto y grado de confirmación.",
       ],
     },
   },

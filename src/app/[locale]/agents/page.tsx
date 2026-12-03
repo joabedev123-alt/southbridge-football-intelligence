@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { loadLocalePage } from "@/lib/page";
 import { Agents } from "@/components/sections/Agents";
+import { MeetingBand } from "@/components/sections/MeetingBand";
 import { AgentForm } from "@/components/forms/AgentForm";
 
 export async function generateMetadata({
@@ -25,6 +26,7 @@ export default async function AgentsPage({
   return (
     <>
       <Agents locale={locale} dict={dict} />
+      <MeetingBand locale={locale} dict={dict} />
       <AgentForm locale={locale} dict={dict} />
     </>
   );

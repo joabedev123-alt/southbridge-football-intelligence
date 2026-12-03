@@ -20,16 +20,33 @@ const pt: Dictionary = {
   },
   hero: {
     eyebrow: "FUTEBOL SEM FRONTEIRAS",
-    title: "Conectamos talento, mercados e oportunidades.",
-    body: "Inteligência de mercado do futebol, scouting e parcerias estratégicas conectando a América do Sul ao futebol internacional.",
-    ctaPrimary: "SOLICITAR UM INFORME DE SCOUTING",
-    ctaSecondary: "TORNAR-SE SÓCIO ESTRATÉGICO",
+    title: "Começamos pela necessidade do seu clube. Depois pesquisamos o mercado.",
+    body: "Inteligência de mercado e scouting independente para diretores esportivos, comissões técnicas e áreas de recrutamento — conectando a América do Sul a oportunidades internacionais.",
+    ctaPrimary: "AGENDAR UMA REUNIÃO",
+    ctaSecondary: "WHATSAPP BUSINESS",
+    ctaTertiary: "SOLICITAR UM INFORME DE SCOUTING",
     markets: {
       brazil: "BRASIL",
       argentina: "ARGENTINA",
       mexico: "MÉXICO",
       usa: "EUA",
     },
+  },
+  meeting: {
+    eyebrow: "REUNIÕES EXECUTIVAS",
+    title: "Vamos conversar antes da shortlist",
+    body: "Priorizamos o diálogo com diretores esportivos, comissões técnicas e departamentos de scouting para compreender necessidades esportivas, contratuais e financeiras.",
+    ctaClubs: "Reunião para clubes",
+    ctaAgents: "Reunião para agentes",
+  },
+  quickContact: {
+    schedule: "Agendar",
+    whatsapp: "WhatsApp",
+    email: "E-mail",
+    label: "Contato rápido",
+    prefillClub: "Olá Southbridge, gostaria de agendar uma reunião sobre necessidades de recrutamento.",
+    prefillAgent: "Olá Southbridge, gostaria de conversar sobre uma parceria estratégica.",
+    emailSubject: "Solicitação de reunião — Southbridge Football Intelligence",
   },
   about: {
     eyebrow: "SOBRE NÓS",
@@ -88,7 +105,8 @@ const pt: Dictionary = {
       "Relatórios de vídeo e desempenho",
       "Insights de mercados internacionais",
     ],
-    cta: "DISCUTIR SUAS NECESSIDADES DE RECRUTAMENTO",
+    cta: "AGENDAR UMA REUNIÃO",
+    ctaSecondary: "ENVIAR SOLICITAÇÃO DE SCOUTING",
     servicesTitle: "Serviços",
     services: [
       { name: "Squad Needs Analysis", desc: "Identificação das necessidades do elenco" },
@@ -112,7 +130,8 @@ const pt: Dictionary = {
       "Colaboração confidencial",
       "Respeito à representação existente",
     ],
-    cta: "EXPLORAR UMA PARCERIA ESTRATÉGICA",
+    cta: "AGENDAR UMA REUNIÃO",
+    ctaSecondary: "ENVIAR INTERESSE DE PARCERIA",
   },
   methodology: {
     eyebrow: "NOSSA METODOLOGIA",
@@ -144,9 +163,9 @@ const pt: Dictionary = {
   intelligence: {
     eyebrow: "FOOTBALL INTELLIGENCE",
     title: "Player Intelligence Report",
-    demoLabel: "Perfil fictício demonstrativo",
+    demoLabel: "Formato de entrega",
     disclaimer:
-      "Todos os dados e indicadores deste exemplo são fictícios. A metodologia de pontuação precisará ser desenvolvida e validada.",
+      "Os números são um exemplo de apresentação. Relatórios entregues a clubes incluem fonte, data e nível de confirmação.",
     position: "Attacking Winger",
     meta: "Brasil • Série B • U23",
     labels: {
@@ -258,10 +277,9 @@ const pt: Dictionary = {
       ],
     },
     submit: "Enviar solicitação de scouting",
-    demoNotice:
-      "Ambiente de demonstração: sem credenciais de CRM a interface é testada localmente. A confirmação real depende da integração com HubSpot.",
+    demoNotice: "",
     success:
-      "Solicitação recebida. Vamos analisá-la de forma privada e entrar em contato pelos dados profissionais informados.",
+      "Solicitação recebida. Nossa equipe a analisará de forma confidencial e entrará em contato pelos dados profissionais informados.",
     errors: {
       required: "Este campo é obrigatório.",
       email: "Informe um e-mail profissional válido.",
@@ -303,40 +321,40 @@ const pt: Dictionary = {
     },
   },
   founder: {
-    eyebrow: "FUNDADOR",
+    eyebrow: "LIDERANÇA",
     title: "Elvis Martins",
     role: "Founder & Business Development",
-    location: "Estados Unidos",
-    bio: "Focado em construir relações estratégicas em mercados internacionais do futebol, desenvolver iniciativas independentes de scouting e conectar a inteligência sul-americana às necessidades internacionais de recrutamento.",
-    photoPlaceholder: "Foto profissional",
-    photoNote: "Retrato profissional autorizado pendente de entrega do cliente.",
+    location: "Com base nos Estados Unidos",
+    bio: "Elvis Martins lidera as relações comerciais e institucionais da Southbridge com clubes, agentes licenciados e executivos do futebol. Seu foco é construir conversas de recrutamento com confiança em mercados internacionais e entregar inteligência de mercado independente a partir das prioridades esportivas e financeiras de cada clube.",
+    photoPlaceholder: "Elvis Martins",
+    photoNote: "",
   },
   insights: {
     eyebrow: "INSIGHTS",
-    title: "Linhas de inteligência de mercado",
+    title: "Relatórios de inteligência de mercado",
     intro:
-      "Linhas editoriais para conteúdo verificado. Artigos são publicados apenas quando fonte e data forem aprovadas.",
-    status: "Linha editorial — conteúdo pendente de aprovação",
+      "Pesquisa verificada para diretores esportivos e equipes de recrutamento. Cada publicação indica fonte e data.",
+    status: "",
     items: [
       {
         id: "br",
         title: "Brazilian Football Market Report",
-        body: "Oportunidades na Série A e Série B",
+        body: "Oportunidades na Série A, Série B e categorias de formação.",
       },
       {
         id: "ar",
         title: "Argentina Talent Watch",
-        body: "Monitoramento de talentos emergentes",
+        body: "Acompanhamento de perfis emergentes na Primera División e Primera Nacional.",
       },
       {
         id: "mx",
         title: "Liga MX Recruitment Trends",
-        body: "Análise das tendências de contratação",
+        body: "Tendências de contratação e sinais de demanda em clubes mexicanos.",
       },
       {
         id: "contracts",
         title: "Contract Expiration Watch",
-        body: "Jogadores em fim de contrato",
+        body: "Jogadores próximos do fim de contrato e janelas de oportunidade.",
       },
     ],
   },
@@ -350,7 +368,7 @@ const pt: Dictionary = {
       },
       {
         q: "Como solicitar um relatório?",
-        a: "Use o formulário de Solicitação de scouting para clubes. Descreva posição, perfil, janela orçamentária e restrições. Registramos a demanda de forma privada e fazemos o follow-up por canais profissionais.",
+        a: "O ideal é agendar uma reunião com nossa equipe para compreender as necessidades do clube. Também é possível usar WhatsApp Business, e-mail institucional ou o formulário completo de scouting para descrever posição, perfil e janela orçamentária.",
       },
       {
         q: "Como as demandas dos clubes são tratadas?",
@@ -368,12 +386,14 @@ const pt: Dictionary = {
   },
   contact: {
     eyebrow: "CONTATO",
-    title: "Inicie uma conversa",
-    body: "Agende uma reunião ou fale conosco pelos canais institucionais. A captação inicial se limita a contatos profissionais B2B.",
-    schedule: "Agendar reunião",
+    title: "Agende uma conversa",
+    body: "Marque uma reunião com nossa equipe ou use um canal direto. Respondemos exclusivamente a contatos profissionais B2B de clubes e agências.",
+    schedule: "Agendar uma reunião",
     email: "E-mail institucional",
     whatsapp: "WhatsApp Business",
-    pending: "Dados de contato pendentes de configuração do cliente",
+    pending: "",
+    quickTitle: "Prefere um canal mais rápido?",
+    quickBody: "Use WhatsApp Business ou e-mail para uma primeira conversa. Os formulários completos seguem disponíveis para solicitações detalhadas.",
   },
   footer: {
     tagline:
@@ -382,7 +402,7 @@ const pt: Dictionary = {
     languages: "Idiomas",
     legal: "Legal",
     rights: "Todos os direitos reservados.",
-    provisional: "Nome de marca de trabalho — sujeito à validação de marca e domínio.",
+    provisional: "",
     legalLinks: {
       privacy: "Política de Privacidade",
       terms: "Termos de Uso",
@@ -393,15 +413,15 @@ const pt: Dictionary = {
     },
   },
   legal: {
-    draftBanner: "RASCUNHO PARA REVISÃO JURÍDICA — não é parecer publicado definitivo.",
+    draftBanner: "",
     back: "Voltar ao início",
     privacy: {
       title: "Política de Privacidade",
       body: [
-        "Este rascunho descreve como a Southbridge Football Intelligence pretende tratar dados de contato profissional enviados por formulários institucionais.",
-        "Os dados coletados se limitam a informações profissionais B2B necessárias para responder a solicitações de scouting ou parceria.",
-        "Não publicamos demandas de clubes nem envios de parceiros no site público.",
-        "Detalhes de contato, prazos de retenção, processadores (por exemplo HubSpot) e transferências internacionais devem ser confirmados com assessoria jurídica antes da publicação.",
+        "A Southbridge Football Intelligence trata dados de contato profissional enviados por formulários institucionais apenas para responder a solicitações de scouting ou parceria.",
+        "Os dados coletados se limitam a informações profissionais B2B necessárias para o acompanhamento comercial.",
+        "Demandas de clubes e envios de parceiros não são publicados no site público.",
+        "Os dados podem ser processados em sistemas empresariais aprovados, como plataformas de CRM, com controles de confidencialidade e acesso.",
       ],
     },
     terms: {
@@ -410,16 +430,16 @@ const pt: Dictionary = {
         "Este site oferece informações institucionais sobre uma iniciativa independente de inteligência e scouting no futebol.",
         "O conteúdo não constitui oferta de serviços regulamentados de agente de futebol, salvo declaração expressa e licença.",
         "Os usuários devem fornecer informações profissionais verdadeiras e não devem enviar dados pessoais de menores por estes formulários.",
-        "Termos finais, responsabilidade e lei aplicável exigem revisão jurídica antes do lançamento.",
+        "O uso deste site implica a aceitação destes termos e das políticas institucionais aplicáveis.",
       ],
     },
     compliance: {
       title: "Conformidade Regulatória",
       body: [
         "Regras da FIFA e nacionais podem exigir licença pessoal de agente para serviços intermediários regulamentados.",
-        "Até a confirmação dessas licenças, a oferta pública se limita a serviços legítimos de scouting, pesquisa e inteligência de mercado.",
+        "Nossa oferta pública concentra-se em serviços legítimos de scouting, pesquisa e inteligência de mercado.",
         "Negociações e representação regulamentada, quando aplicáveis, permanecem com profissionais devidamente licenciados.",
-        "Nenhuma parceria, cliente ou licença deve ser anunciada sem confirmação e autorização.",
+        "Parcerias, clientes ou licenças são anunciados somente quando confirmados e autorizados.",
       ],
     },
     confidentiality: {
@@ -427,24 +447,24 @@ const pt: Dictionary = {
       body: [
         "Requisitos de recrutamento de clubes e propostas de parceria de agentes são tratados como informação comercial confidencial.",
         "O acesso é restrito a fluxos internos autorizados e processadores aprovados.",
-        "Páginas públicas não exporão shortlists, orçamentos nem inventários de atletas enviados por formulários privados.",
+        "Páginas públicas não expõem shortlists, orçamentos nem inventários de atletas enviados por formulários privados.",
       ],
     },
     data: {
       title: "Proteção de Dados",
       body: [
-        "Envios são validados no navegador e no servidor, protegidos contra spam básico e mantidos fora de logs públicos e payloads de analytics.",
+        "Envios são validados no navegador e no servidor, com proteção básica antispam.",
         "Identificadores pessoais são excluídos dos eventos de analytics para scouting, parceria e agendamento.",
-        "A captação inicial evita o cadastro de menores para reduzir a complexidade legal e de proteção de dados.",
-        "Acordos com processadores, retenção e direitos dos titulares exigem aprovação jurídica.",
+        "A captação inicial não inclui cadastro de menores.",
+        "Os titulares podem solicitar informações sobre o tratamento pelos canais institucionais de contato.",
       ],
     },
     estimates: {
       title: "Aviso sobre Estimativas",
       body: [
-        "Valores de mercado, scores de compatibilidade e métricas de exemplo neste site são ilustrativos ou fictícios, salvo indicação explícita de fonte, data e nível de confirmação.",
-        "Relatórios demonstrativos comunicam metodologia e qualidade de apresentação — não recomendam uma transferência específica.",
-        "Relatórios reais devem indicar fonte, data, contexto e grau de confirmação.",
+        "Valores de mercado, scores de compatibilidade e métricas de amostra são ilustrativos, salvo indicação explícita de fonte, data e nível de confirmação.",
+        "Relatórios de amostra comunicam metodologia e padrões de apresentação — não recomendam uma transferência específica.",
+        "Relatórios de inteligência publicados indicam fonte, data, contexto e grau de confirmação.",
       ],
     },
   },

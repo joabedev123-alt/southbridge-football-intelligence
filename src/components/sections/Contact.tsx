@@ -2,6 +2,7 @@
 
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { siteConfig } from "@/config/site";
+import { getEmailHref, getScheduleHref, getWhatsAppHref } from "@/lib/contacts";
 import { trackEvent } from "@/components/AnalyticsConsent";
 import styles from "./Contact.module.css";
 
@@ -27,11 +28,7 @@ function ContactCard({
   );
 
   if (!href) {
-    return (
-      <div className={styles.card} aria-disabled="true">
-        {content}
-      </div>
-    );
+    return <div className={styles.card}>{content}</div>;
   }
 
   return (
@@ -48,10 +45,10 @@ function ContactCard({
 }
 
 export function Contact({ dict }: { dict: Dictionary }) {
-  const { email, whatsapp, whatsappDisplay, calendly } = siteConfig.contacts;
-  const whatsappHref = whatsapp
-    ? `https://wa.me/${whatsapp.replace(/[^\d]/g, "")}`
-    : "";
+  const { email, whatsappDisplay, calendly } = siteConfig.contacts;
+  const scheduleHref = getScheduleHref();
+  const emailHref = getEmailHref(dict.quickContact.emailSubject);
+  const whatsappHref = getWhatsAppHref(dict.quickContact.prefillClub);
 
   return (
     <section className={`section ${styles.wrap}`}>
@@ -64,22 +61,27 @@ export function Contact({ dict }: { dict: Dictionary }) {
           <ContactCard
             icon="bi-calendar-check"
             title={dict.contact.schedule}
-            value={calendly || dict.contact.pending}
-            href={calendly || undefined}
+            value={calendly ? dict.contact.schedule : dict.contact.quickTitle}
+            href={scheduleHref || emailHref || undefined}
             onClick={() => trackEvent("schedule_click", { source: "contact" })}
           />
           <ContactCard
             icon="bi-envelope"
             title={dict.contact.email}
-            value={email || dict.contact.pending}
-            href={email ? `mailto:${email}` : undefined}
+            value={email || dict.contact.email}
+            href={emailHref || undefined}
           />
           <ContactCard
             icon="bi-whatsapp"
             title={dict.contact.whatsapp}
-            value={whatsappDisplay || whatsapp || dict.contact.pending}
+            value={whatsappDisplay || dict.contact.whatsapp}
             href={whatsappHref || undefined}
           />
+        </div>
+
+        <div className={styles.quick}>
+          <h3>{dict.contact.quickTitle}</h3>
+          <p>{dict.contact.quickBody}</p>
         </div>
       </div>
     </section>

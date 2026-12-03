@@ -45,3 +45,6 @@ node_modules_old_*/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*

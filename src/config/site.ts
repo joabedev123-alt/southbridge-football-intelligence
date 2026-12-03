@@ -1,12 +1,7 @@
-/**
- * Configuração central da marca (nome provisório).
- * Atualize domínio, contatos e integrações antes da publicação.
- */
 export const siteConfig = {
   brandName: "Southbridge",
   brandSubtitle: "Football Intelligence",
-  provisionalName: true,
-  domain: process.env.NEXT_PUBLIC_SITE_URL || "https://southbridge.example.com",
+  domain: process.env.NEXT_PUBLIC_SITE_URL || "https://southbridge-web.vercel.app",
   founder: {
     name: "Elvis Martins",
     role: "Founder & Business Development",
@@ -25,12 +20,10 @@ export const siteConfig = {
   },
   integrations: {
     hubspotEnabled: Boolean(process.env.HUBSPOT_ACCESS_TOKEN),
-    demoMode: process.env.FORM_DEMO_MODE === "true" || !process.env.HUBSPOT_ACCESS_TOKEN,
   },
   defaultLocale: "es" as const,
   locales: ["es", "en", "pt"] as const,
   social: {
-    // Ative quando houver destinos reais autorizados
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
     x: process.env.NEXT_PUBLIC_X_URL || "",
   },

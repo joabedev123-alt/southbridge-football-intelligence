@@ -18,16 +18,33 @@ const en = {
   },
   hero: {
     eyebrow: "FOOTBALL WITHOUT BORDERS",
-    title: "Connecting Talent. Markets. Opportunities.",
-    body: "Independent football market intelligence, scouting and strategic partnerships connecting South America with the international football market.",
-    ctaPrimary: "REQUEST A RECRUITMENT BRIEF",
-    ctaSecondary: "BECOME A STRATEGIC PARTNER",
+    title: "We start with your club’s needs. Then we research the market.",
+    body: "Independent football market intelligence and scouting for sporting directors, coaches and recruitment departments — connecting South America with international opportunities.",
+    ctaPrimary: "SCHEDULE A MEETING",
+    ctaSecondary: "WHATSAPP BUSINESS",
+    ctaTertiary: "REQUEST A SCOUTING BRIEF",
     markets: {
       brazil: "BRAZIL",
       argentina: "ARGENTINA",
       mexico: "MEXICO",
       usa: "USA",
     },
+  },
+  meeting: {
+    eyebrow: "EXECUTIVE MEETINGS",
+    title: "Talk to us before the shortlist",
+    body: "We prioritize conversations with sporting directors, coaching staff and scouting departments to understand sporting, contractual and financial needs.",
+    ctaClubs: "Meeting for clubs",
+    ctaAgents: "Meeting for agents",
+  },
+  quickContact: {
+    schedule: "Schedule",
+    whatsapp: "WhatsApp",
+    email: "Email",
+    label: "Quick contact",
+    prefillClub: "Hello Southbridge, I would like to schedule a meeting about recruitment needs.",
+    prefillAgent: "Hello Southbridge, I would like to discuss a strategic partnership.",
+    emailSubject: "Meeting request — Southbridge Football Intelligence",
   },
   about: {
     eyebrow: "ABOUT US",
@@ -86,7 +103,8 @@ const en = {
       "Video & Performance Reports",
       "International Market Insights",
     ],
-    cta: "DISCUSS YOUR RECRUITMENT NEEDS",
+    cta: "SCHEDULE A MEETING",
+    ctaSecondary: "SUBMIT A SCOUTING REQUEST",
     servicesTitle: "Services",
     services: [
       { name: "Squad Needs Analysis", desc: "Identification of squad needs" },
@@ -110,7 +128,8 @@ const en = {
       "Confidential Collaboration",
       "Respect for Existing Representation",
     ],
-    cta: "EXPLORE A STRATEGIC PARTNERSHIP",
+    cta: "SCHEDULE A MEETING",
+    ctaSecondary: "SUBMIT PARTNERSHIP INTEREST",
   },
   methodology: {
     eyebrow: "OUR METHODOLOGY",
@@ -142,9 +161,9 @@ const en = {
   intelligence: {
     eyebrow: "FOOTBALL INTELLIGENCE",
     title: "Player Intelligence Report",
-    demoLabel: "Fictional demonstration profile",
+    demoLabel: "Delivery format",
     disclaimer:
-      "All data and indicators in this example are fictional. The scoring methodology will need to be developed and validated.",
+      "Figures are a presentation example. Reports delivered to clubs include source, date and confirmation level.",
     position: "Attacking Winger",
     meta: "Brazil • Série B • U23",
     labels: {
@@ -255,10 +274,9 @@ const en = {
       ],
     },
     submit: "Submit scouting request",
-    demoNotice:
-      "Demonstration environment: without CRM credentials the interface is tested locally. Real confirmation depends on HubSpot integration.",
+    demoNotice: "",
     success:
-      "Request received. We will review it privately and contact you using the professional details provided.",
+      "Request received. Our team will review it confidentially and contact you through the professional details provided.",
     errors: {
       required: "This field is required.",
       email: "Enter a valid professional email.",
@@ -299,40 +317,40 @@ const en = {
     },
   },
   founder: {
-    eyebrow: "FOUNDER",
+    eyebrow: "LEADERSHIP",
     title: "Elvis Martins",
     role: "Founder & Business Development",
-    location: "United States",
-    bio: "Focused on building strategic relationships across international football markets, developing independent scouting initiatives and connecting South American football intelligence with international recruitment needs.",
-    photoPlaceholder: "Professional photo",
-    photoNote: "Authorized professional portrait pending client delivery.",
+    location: "Based in the United States",
+    bio: "Elvis Martins leads Southbridge’s commercial and institutional relationships with clubs, licensed agents and football executives. His focus is building trusted recruitment conversations across international markets and delivering independent market intelligence that starts from each club’s sporting and financial priorities.",
+    photoPlaceholder: "Elvis Martins",
+    photoNote: "",
   },
   insights: {
     eyebrow: "INSIGHTS",
-    title: "Market Intelligence Lines",
+    title: "Market Intelligence Reports",
     intro:
-      "Editorial research lines for verified content. Articles are published only when source and date are approved.",
-    status: "Editorial line — content pending approval",
+      "Verified research for sporting directors and recruitment teams. Each publication indicates source and date.",
+    status: "",
     items: [
       {
         id: "br",
         title: "Brazilian Football Market Report",
-        body: "Opportunities in Série A and Série B",
+        body: "Opportunities across Série A, Série B and development pathways.",
       },
       {
         id: "ar",
         title: "Argentina Talent Watch",
-        body: "Monitoring emerging talent",
+        body: "Monitoring emerging profiles in Primera División and Primera Nacional.",
       },
       {
         id: "mx",
         title: "Liga MX Recruitment Trends",
-        body: "Analysis of hiring trends",
+        body: "Hiring patterns and demand signals across Mexican clubs.",
       },
       {
         id: "contracts",
         title: "Contract Expiration Watch",
-        body: "Players approaching contract end",
+        body: "Players approaching contract end and market windows of opportunity.",
       },
     ],
   },
@@ -346,7 +364,7 @@ const en = {
       },
       {
         q: "How do I request a report?",
-        a: "Use the Recruitment Request form for clubs. Describe position, profile, budget window and constraints. We register the demand privately and follow up through professional channels.",
+        a: "The preferred path is to schedule a meeting with our team to understand the club’s needs. You can also use WhatsApp Business, institutional email or the full scouting form to describe position, profile and budget window.",
       },
       {
         q: "How are club demands handled?",
@@ -364,12 +382,14 @@ const en = {
   },
   contact: {
     eyebrow: "CONTACT",
-    title: "Start a conversation",
-    body: "Schedule a meeting or reach us through institutional channels. Initial capture is limited to professional B2B contacts.",
+    title: "Schedule a conversation",
+    body: "Book a meeting with our team or use a direct channel. We respond exclusively to professional B2B contacts from clubs and agencies.",
     schedule: "Schedule a meeting",
     email: "Institutional email",
     whatsapp: "WhatsApp Business",
-    pending: "Contact details pending client configuration",
+    pending: "",
+    quickTitle: "Prefer a faster channel?",
+    quickBody: "Use WhatsApp Business or email for an initial conversation while full forms remain available for detailed requests.",
   },
   footer: {
     tagline: "Independent football market intelligence connecting South America with international recruitment.",
@@ -377,7 +397,7 @@ const en = {
     languages: "Languages",
     legal: "Legal",
     rights: "All rights reserved.",
-    provisional: "Working brand name — subject to trademark and domain validation.",
+    provisional: "",
     legalLinks: {
       privacy: "Privacy Policy",
       terms: "Terms of Use",
@@ -388,15 +408,15 @@ const en = {
     },
   },
   legal: {
-    draftBanner: "DRAFT FOR LEGAL REVIEW — not final published counsel.",
+    draftBanner: "",
     back: "Back to home",
     privacy: {
       title: "Privacy Policy",
       body: [
-        "This draft describes how Southbridge Football Intelligence intends to process professional contact data submitted through institutional forms.",
-        "Data collected is limited to B2B professional information needed to respond to scouting or partnership requests.",
-        "We do not publish club demands or partner submissions on the public website.",
-        "Contact details, retention periods, processors (for example HubSpot) and international transfers must be confirmed with counsel before publication.",
+        "Southbridge Football Intelligence processes professional contact data submitted through institutional forms solely to respond to scouting or partnership requests.",
+        "Collected data is limited to B2B professional information required for commercial follow-up.",
+        "Club demands and partner submissions are not published on the public website.",
+        "Data may be processed through approved business systems such as CRM platforms, under appropriate confidentiality and access controls.",
       ],
     },
     terms: {
@@ -405,16 +425,16 @@ const en = {
         "This website provides institutional information about an independent football intelligence and scouting initiative.",
         "Content does not constitute an offer of regulated football agent services unless expressly stated and licensed.",
         "Users must provide accurate professional information and must not submit personal data of minors through these forms.",
-        "Final terms, liability and governing law require legal review before launch.",
+        "Use of this site implies acceptance of these terms and applicable institutional policies.",
       ],
     },
     compliance: {
       title: "Regulatory Compliance",
       body: [
         "FIFA and national rules may require personal agent licences for regulated intermediary services.",
-        "Until such licences are confirmed, the public offer is limited to legitimate scouting, research and market intelligence services.",
+        "Our public offer focuses on legitimate scouting, research and market intelligence services.",
         "Negotiations and regulated representation, when applicable, remain with duly licensed professionals.",
-        "No partnership, client or licence should be announced without confirmation and authorization.",
+        "Partnerships, clients or licences are announced only when confirmed and authorized.",
       ],
     },
     confidentiality: {
@@ -422,24 +442,24 @@ const en = {
       body: [
         "Club recruitment requirements and agent partnership submissions are treated as confidential commercial information.",
         "Access is restricted to authorized internal workflows and approved processors.",
-        "Public pages will not expose shortlists, budgets or athlete inventories submitted through private forms.",
+        "Public pages do not expose shortlists, budgets or athlete inventories submitted through private forms.",
       ],
     },
     data: {
       title: "Data Protection",
       body: [
-        "Form submissions are validated on the browser and server, protected against basic spam, and kept out of public logs and analytics payloads.",
+        "Form submissions are validated on the browser and server and protected against basic spam.",
         "Personal identifiers are excluded from analytics event payloads for scouting, partnership and scheduling actions.",
-        "Initial capture avoids registration of minors to reduce legal and data-protection complexity.",
-        "Processor agreements, retention and data-subject rights wording require counsel approval.",
+        "Initial capture does not include registration of minors.",
+        "Data subjects may request information about processing through institutional contact channels.",
       ],
     },
     estimates: {
       title: "Notice on Estimates",
       body: [
-        "Market values, compatibility scores and sample player metrics shown on this site are illustrative or fictional unless a source, date and confirmation level are explicitly stated.",
-        "Demonstrative reports exist to communicate methodology and presentation quality — not to recommend a specific transfer.",
-        "Real reports must indicate source, date, context and degree of confirmation.",
+        "Market values, compatibility scores and sample player metrics are illustrative unless a source, date and confirmation level are explicitly stated.",
+        "Sample reports communicate methodology and presentation standards — they do not recommend a specific transfer.",
+        "Published intelligence reports indicate source, date, context and degree of confirmation.",
       ],
     },
   },

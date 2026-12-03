@@ -32,9 +32,21 @@
   word-break: break-word;
 }
 
-.card[aria-disabled="true"] {
-  pointer-events: none;
-  opacity: 0.85;
+.quick {
+  margin-top: 1.75rem;
+  max-width: 40rem;
+}
+
+.quick h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-gold);
+}
+
+.quick p {
+  margin: 0;
+  color: var(--color-gray-soft);
 }
 
 @media (min-width: 768px) {

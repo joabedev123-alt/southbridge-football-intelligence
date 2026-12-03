@@ -1,9 +1,8 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
-import { siteConfig } from "@/config/site";
 import { trackEvent } from "@/components/AnalyticsConsent";
 
 type Errors = Record<string, string>;
@@ -33,12 +32,6 @@ export function ClubForm({ locale, dict }: { locale: Locale; dict: Dictionary })
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [demo, setDemo] = useState(false);
-
-  const demoMode = useMemo(
-    () => siteConfig.integrations.demoMode,
-    []
-  );
 
   function validate(): Errors {
     const next: Errors = {};
@@ -101,15 +94,13 @@ export function ClubForm({ locale, dict }: { locale: Locale; dict: Dictionary })
           locale,
         }),
       });
-      const data = (await res.json()) as { ok: boolean; demo?: boolean };
+      const data = (await res.json()) as { ok: boolean };
       if (!res.ok || !data.ok) throw new Error("fail");
-      setDemo(Boolean(data.demo));
       setStatus("success");
       trackEvent("scouting_request", {
         locale,
         position: values.position,
         market: values.market,
-        demo: Boolean(data.demo),
       });
       setValues(empty);
       setErrors({});
@@ -130,10 +121,6 @@ export function ClubForm({ locale, dict }: { locale: Locale; dict: Dictionary })
         <p className="section-body">{dict.clubForm.intro}</p>
 
         <form className="form-card" onSubmit={onSubmit} noValidate style={{ marginTop: "1.5rem" }}>
-          {(demoMode || demo) && status !== "success" ? (
-            <div className="form-status form-status--demo">{dict.clubForm.demoNotice}</div>
-          ) : null}
-
           <div className="form-section">
             <h3>{dict.clubForm.sections.identity}</h3>
             <div className="field">
@@ -356,7 +343,6 @@ export function ClubForm({ locale, dict }: { locale: Locale; dict: Dictionary })
           {status === "success" ? (
             <div className="form-status form-status--ok" role="status">
               {dict.clubForm.success}
-              {demo ? ` ${dict.clubForm.demoNotice}` : null}
             </div>
           ) : null}
           {status === "error" && Object.keys(errors).length === 0 ? (

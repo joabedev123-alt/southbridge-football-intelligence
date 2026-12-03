@@ -20,6 +20,6 @@ export default async function InsightsPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { dict } = await loadLocalePage((await params).locale);
-  return <Insights dict={dict} />;
+  const { locale, dict } = await loadLocalePage((await params).locale);
+  return <Insights locale={locale} dict={dict} />;
 }

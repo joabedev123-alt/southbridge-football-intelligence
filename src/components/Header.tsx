@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
 import { getActivePage, navPages, pageHref, switchLocaleHref, type PageKey } from "@/lib/paths";
+import { getScheduleHref } from "@/lib/contacts";
 import { localeOptions } from "@/lib/locales";
 import { LangSetter } from "./LangSetter";
 import styles from "./Header.module.css";
@@ -19,6 +20,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const [open, setOpen] = useState(false);
   const active = getActivePage(pathname);
   const langAttr = locale === "pt" ? "pt-BR" : locale === "es" ? "es-MX" : "en";
+  const scheduleHref = getScheduleHref() || pageHref(locale, "contact");
 
   useEffect(() => {
     setOpen(false);
@@ -90,6 +92,16 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             ))}
           </div>
 
+          <a
+            href={scheduleHref}
+            className={styles.scheduleCta}
+            {...(scheduleHref.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
+            {dict.quickContact.schedule}
+          </a>
+
           <button
             type="button"
             className={styles.menuBtn}
@@ -143,6 +155,17 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               </Link>
             ))}
           </div>
+
+          <a
+            href={scheduleHref}
+            className={`btn btn--primary btn--block ${styles.mobileSchedule}`}
+            onClick={close}
+            {...(scheduleHref.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
+            {dict.hero.ctaPrimary}
+          </a>
         </div>
       </div>
     </header>

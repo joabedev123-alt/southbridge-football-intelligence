@@ -1,15 +1,21 @@
+import Image from "next/image";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import styles from "./Founder.module.css";
 
 export function Founder({ dict }: { dict: Dictionary }) {
   return (
-    <section id="founder" className={`section ${styles.wrap}`}>
+    <section className={`section ${styles.wrap}`}>
       <div className="container">
         <p className="eyebrow">{dict.founder.eyebrow}</p>
         <div className={styles.card}>
-          <div className={styles.photo} aria-label={dict.founder.photoPlaceholder}>
-            <i className="bi bi-person" aria-hidden="true" />
-            <span>{dict.founder.photoPlaceholder}</span>
+          <div className={styles.photo}>
+            <Image
+              src="/images/founder.jpg"
+              alt={dict.founder.title}
+              fill
+              sizes="(max-width:768px) 80vw, 220px"
+              className={styles.img}
+            />
           </div>
           <div>
             <h2 className={styles.name}>{dict.founder.title}</h2>
@@ -18,7 +24,6 @@ export function Founder({ dict }: { dict: Dictionary }) {
               <i className="bi bi-geo-alt" aria-hidden="true" /> {dict.founder.location}
             </p>
             <p className={styles.bio}>{dict.founder.bio}</p>
-            <p className={styles.note}>{dict.founder.photoNote}</p>
           </div>
         </div>
       </div>

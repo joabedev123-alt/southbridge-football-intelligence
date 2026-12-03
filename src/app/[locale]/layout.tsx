@@ -5,6 +5,7 @@ import { isLocale, siteConfig, type Locale } from "@/config/site";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { QuickContact } from "@/components/QuickContact";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 
 export function generateStaticParams() {
@@ -43,6 +44,17 @@ export async function generateMetadata({
       siteName: `${siteConfig.brandName} ${siteConfig.brandSubtitle}`,
       locale: locale === "es" ? "es_MX" : locale === "pt" ? "pt_BR" : "en_US",
       type: "website",
+      images: [{ url: "/images/hero-director.jpg", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: ["/images/hero-director.jpg"],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }
@@ -64,6 +76,7 @@ export default async function LocaleLayout({
       <Header locale={locale} dict={dict} />
       <main id="main">{children}</main>
       <Footer locale={locale} dict={dict} />
+      <QuickContact locale={locale} dict={dict} />
       <AnalyticsConsent />
     </div>
   );

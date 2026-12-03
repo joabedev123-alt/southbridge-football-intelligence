@@ -17,7 +17,9 @@
 }
 
 .card {
+  display: block;
   color: var(--color-white);
+  text-decoration: none;
 }
 
 .thumb {
@@ -45,7 +47,7 @@
   font-size: 0.92rem;
 }
 
-.status {
+.meta {
   display: inline-block;
   margin-top: 0.55rem;
   color: var(--color-gold);

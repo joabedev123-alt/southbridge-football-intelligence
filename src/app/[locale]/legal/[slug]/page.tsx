@@ -58,7 +58,6 @@ export default async function LegalPage({
   return (
     <section className="section">
       <div className="container" style={{ maxWidth: "760px" }}>
-        <p className="draft-banner">{dict.legal.draftBanner}</p>
         <p className="eyebrow">{dict.footer.legal}</p>
         <h1 className="section-title">{content.title}</h1>
         <div style={{ display: "grid", gap: "1rem", color: "var(--color-gray-soft)" }}>

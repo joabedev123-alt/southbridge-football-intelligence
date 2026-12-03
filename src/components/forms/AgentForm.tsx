@@ -1,9 +1,8 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/config/site";
-import { siteConfig } from "@/config/site";
 import { trackEvent } from "@/components/AnalyticsConsent";
 
 type Errors = Record<string, string>;
@@ -28,8 +27,6 @@ export function AgentForm({ locale, dict }: { locale: Locale; dict: Dictionary }
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [demo, setDemo] = useState(false);
-  const demoMode = useMemo(() => siteConfig.integrations.demoMode, []);
 
   function validate(): Errors {
     const next: Errors = {};
@@ -75,14 +72,12 @@ export function AgentForm({ locale, dict }: { locale: Locale; dict: Dictionary }
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, locale }),
       });
-      const data = (await res.json()) as { ok: boolean; demo?: boolean };
+      const data = (await res.json()) as { ok: boolean };
       if (!res.ok || !data.ok) throw new Error("fail");
-      setDemo(Boolean(data.demo));
       setStatus("success");
       trackEvent("partnership_proposal", {
         locale,
         country: values.country,
-        demo: Boolean(data.demo),
       });
       setValues(empty);
       setErrors({});
@@ -103,10 +98,6 @@ export function AgentForm({ locale, dict }: { locale: Locale; dict: Dictionary }
         <p className="section-body">{dict.agentForm.intro}</p>
 
         <form className="form-card" onSubmit={onSubmit} noValidate style={{ marginTop: "1.5rem" }}>
-          {(demoMode || demo) && status !== "success" ? (
-            <div className="form-status form-status--demo">{dict.clubForm.demoNotice}</div>
-          ) : null}
-
           <div className="field-row field-row--2">
             <div className="field">
               <label htmlFor="agent-name">{dict.agentForm.fields.name}</label>
@@ -250,7 +241,6 @@ export function AgentForm({ locale, dict }: { locale: Locale; dict: Dictionary }
           {status === "success" ? (
             <div className="form-status form-status--ok" role="status">
               {dict.agentForm.success}
-              {demo ? ` ${dict.clubForm.demoNotice}` : null}
             </div>
           ) : null}
           {status === "error" && Object.keys(errors).length === 0 ? (

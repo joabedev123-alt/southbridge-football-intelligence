@@ -29,9 +29,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             </div>
           </div>
           <p>{dict.footer.tagline}</p>
-          {siteConfig.provisionalName ? (
-            <p className={styles.note}>{dict.footer.provisional}</p>
-          ) : null}
         </div>
 
         <div>
@@ -69,14 +66,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <span>
           © {year} {siteConfig.brandName}. {dict.footer.rights}
         </span>
-        <a
-          href="https://camaly.com.br/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.credit}
-        >
-          Produzida com <span aria-hidden="true">💚</span> por <strong>CAMALY</strong>
-        </a>
       </div>
     </footer>
   );

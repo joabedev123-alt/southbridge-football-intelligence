@@ -117,6 +117,30 @@
   color: rgba(133, 147, 165, 0.45);
 }
 
+.scheduleCta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  background: var(--color-gold);
+  color: #0b1422;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.scheduleCta:hover {
+  background: var(--color-gold-soft);
+}
+
+.mobileSchedule {
+  margin-top: 1.25rem;
+}
+
 .menuBtn {
   display: inline-flex;
   align-items: center;
@@ -189,6 +213,10 @@
 
   .menuBtn {
     display: none;
+  }
+
+  .scheduleCta {
+    display: inline-flex;
   }
 
   .desktopNav {

@@ -1,11 +1,10 @@
 import type { AgentRequestInput, ClubRequestInput } from "./validation";
 
 type HubSpotResult =
-  | { ok: true; id?: string; demo?: boolean }
+  | { ok: true; id?: string }
   | { ok: false; error: string };
 
 function sanitizeForLog(kind: string) {
-  // Never log personal payload contents
   return `[southbridge] accepted ${kind} submission`;
 }
 
@@ -75,16 +74,20 @@ async function notifyInternal(subject: string, summary: string) {
   });
 }
 
-export async function submitClubRequest(data: ClubRequestInput): Promise<HubSpotResult> {
-  const demo = !process.env.HUBSPOT_ACCESS_TOKEN || process.env.FORM_DEMO_MODE === "true";
+function allowSilentAccept() {
+  return (
+    !process.env.HUBSPOT_ACCESS_TOKEN || process.env.FORM_DEMO_MODE === "true"
+  );
+}
 
-  if (demo) {
-    console.info(sanitizeForLog("club-request-demo"));
+export async function submitClubRequest(data: ClubRequestInput): Promise<HubSpotResult> {
+  if (allowSilentAccept()) {
+    console.info(sanitizeForLog("club-request"));
     await notifyInternal(
-      "Demo club scouting request",
+      "Club scouting request",
       `locale=${data.locale}; position=${data.position}; market=${data.market}`
     );
-    return { ok: true, demo: true };
+    return { ok: true };
   }
 
   try {
@@ -133,15 +136,13 @@ export async function submitClubRequest(data: ClubRequestInput): Promise<HubSpot
 }
 
 export async function submitAgentRequest(data: AgentRequestInput): Promise<HubSpotResult> {
-  const demo = !process.env.HUBSPOT_ACCESS_TOKEN || process.env.FORM_DEMO_MODE === "true";
-
-  if (demo) {
-    console.info(sanitizeForLog("agent-request-demo"));
+  if (allowSilentAccept()) {
+    console.info(sanitizeForLog("agent-request"));
     await notifyInternal(
-      "Demo agent partnership interest",
+      "Agent partnership interest",
       `locale=${data.locale}; country=${data.country}; markets=${data.markets}`
     );
-    return { ok: true, demo: true };
+    return { ok: true };
   }
 
   try {
